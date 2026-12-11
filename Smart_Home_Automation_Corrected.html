@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Home Automation Project</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: white;
+            color:black;
+            line-height: 1.7;
+        }
+
+        header {
+            background: white;
+            color: black;
+            text-align: center;
+            padding: 40px 15px;
+        }
+
+        header h1 {
+            font-size: 30px;
+            margin-bottom: 10px;
+        }
+
+        nav {
+            background: white;
+            padding: 15px;
+            text-align: center;
+        }
+
+        nav a {
+            color: black;
+            text-decoration: none;
+            margin: 10px;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            color:black;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1100px;
+            margin: 30px auto;
+        }
+
+        .section {
+            background: white;
+            padding: 25px;
+            margin-bottom: 25px;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.07);
+        }
+
+        h2 {
+            color: black;
+            margin-bottom: 15px;
+        }
+
+        h3 {
+            color: black;
+            margin: 15px 0 8px;
+        }
+
+        ul, ol {
+            margin-left: 25px;
+        }
+
+        .project-card {
+            background:white;
+            border-left: 5px solid #1e88e5;
+            padding: 18px;
+            margin: 15px 0;
+            border-radius: 7px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        th, td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+
+        th {
+            background: white;
+            color: black;
+        }
+
+        tr:nth-child(even) {
+            background: white;
+        }
+
+        .code {
+            background: white;
+            color: black;
+            padding: 15px;
+            border-radius: 8px;
+            overflow-x: auto;
+            font-family: monospace;
+            margin-top: 10px;
+            white-space: pre;
+        }
+
+        footer {
+            background: white;
+            color: black;
+            text-align: center;
+            padding: 25px;
+            margin-top: 30px;
+        }
+
+        @media(max-width: 600px) {
+            header h1 {
+                font-size: 23px;
+            }
+
+            nav a {
+                display: inline-block;
+                margin: 5px;
+            }
+
+            .container {
+                width: 95%;
+            }
+
+            table {
+                font-size: 13px;
+            }
+        }
+    </style>
+
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: white;
+    color: black;
+    padding: 20px;
+}
+
+.container {
+    max-width: 950px;
+    margin: auto;
+}
+
+header {
+    text-align: center;
+    padding: 25px;
+    margin-bottom: 25px;
+}
+
+header h1 {
+    color: #38bdf8;
+    margin-bottom: 10px;
+}
+
+.status {
+    color: #4ade80;
+    font-size: 14px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(260px, 1fr));
+    gap: 20px;
+}
+
+.card {
+    background: #1e293b;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px #0003;
+}
+
+.card h2 {
+    color: #38bdf8;
+    margin-bottom: 20px;
+}
+
+.icon {
+    font-size: 40px;
+    margin-bottom: 15px;
+}
+
+button {
+    border: none;
+    padding: 12px 18px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    margin: 5px;
+}
+
+.on {
+    background: #22c55e;
+    color: white;
+}
+
+.off {
+    background: #ef4444;
+    color: white;
+}
+
+.lock {
+    background: #2563eb;
+    color: white;
+}
+
+.info {
+    margin: 15px 0;
+    color: #cbd5e1;
+}
+
+input[type="range"] {
+    width: 100%;
+    margin: 15px 0;
+}
+
+.bulb {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 0;
+    border-bottom: 1px solid #334155;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #94a3b8;
+}
+
+</style>
+</head>
+
+<body>
+    <h3>Group Names</h3>
+    
+        <ul>
+            <li>KWIZERA JEAN DE DIEU</li>
+            <li>NGENDAHIMANA abdoul karim</li>
+            <li>KWIZERA AMZA</li>
+            <li>IGIRANEZA EVODIA</li>
+            <li>UWITONZE DIANE</li>
+            <li>SOLANGE</li></ul>
+    
+  
+
+<header>
+    <h1>SMART HOME AUTOMATION SYSTEM</h1>
+    <p>Using ESP32 Microcontroller</p>
+    
+</header>
+
+<nav>
+    <a href="#about">About</a>
+    <a href="#objectives">Objectives</a>
+    <a href="#components">Components</a>
+    <a href="#temperature">Temperature</a>
+    <a href="#door">Automatic Door</a>
+    <a href="#lighting">Lighting</a>
+    <a href="#working">Working Principle</a>
+</nav>
+
+<div class="container">
+
+    <!-- ABOUT PROJECT -->
+    <section class="section" id="about">
+        <h2>1. About the Project</h2>
+
+        <p>
+            The Smart Home Automation System is an electronic
+            project designed to improve comfort, security and
+            energy efficiency in homes using modern technology.
+        </p>
+
+        <p>
+            The system uses an ESP32 microcontroller to monitor
+            temperature, control an automatic door and manage
+            household lighting.
+        </p>
+
+        <p>
+            Sensors collect information from the environment
+            and send it to the ESP32, which processes the
+            information and controls different devices
+            automatically.
+        </p>
+    </section>
+
+    <!-- OBJECTIVES -->
+    <section class="section" id="objectives">
+        <h2>2. Project Objectives</h2>
+
+        <ul>
+            <li>To monitor room temperature automatically.</li>
+            <li>To control a fan according to temperature.</li>
+            <li>To open and close a door automatically.</li>
+            <li>To reduce unnecessary electricity consumption.</li>
+            <li>To improve comfort and security in homes.</li>
+        </ul>
+    </section>
+
+    <!-- COMPONENTS -->
+    <section class="section" id="components">
+        <h2>3. Components Required</h2>
+
+        <table>
+            <tr>
+                <th>Component</th>
+                <th>Function</th>
+            </tr>
+
+            <tr>
+                <td>ESP32</td>
+                <td>Main controller of the entire system.</td>
+            </tr>
+
+            <tr>
+                <td>DHT11 / DHT22</td>
+                <td>Measures temperature and humidity.</td>
+            </tr>
+
+            <tr>
+                <td>PIR Sensor</td>
+                <td>Detects human movement.</td>
+            </tr>
+             <tr>
+                <td>keypad</td>
+                <td> used for the enter password.</td>
+            </tr>
+
+            <tr>
+                <td>Relay Module</td>
+                <td>Controls electrical appliances.</td>
+            </tr>
+
+            <tr>
+                <td>DC Fan</td>
+                <td>Cools the room.</td>
+            </tr>
+
+            <tr>
+                <td>LED / Bulb</td>
+                <td>Provides lighting.</td>
+            </tr>
+
+            <tr>
+                <td>Jumper Wires</td>
+                <td>Connects electronic components.</td>
+            </tr>
+
+            <tr>
+                <td>Breadboard</td>
+                <td>Supports circuit connections.</td>
+            </tr>
+        </table>
+    </section>
+
+
+
+
+
+
+
+
+<!-- SMART HOME DASHBOARD -->
+
+
+<div class="container">
+
+<header>
+    <h1>SMART HOME AUTOMATION  DASH BOARD</h1>
+</header>
+
+<div class="grid">
+
+<!-- DOOR CONTROL -->
+<div class="card">
+    <div class="icon">🚪</div>
+    <h2>Door Control</h2>
+
+    <p class="info">
+        Door Status:
+        <strong id="doorStatus">Locked</strong>
+    </p>
+
+    <button class="lock"
+        onclick="controlDoor('unlock')">
+        🔓 Unlock Door
+    </button>
+
+    <button class="off"
+        onclick="controlDoor('lock')">
+        🔒 Lock Door
+    </button>
+</div>
+
+<!-- AIR CONDITIONING -->
+<div class="card">
+    <div class="icon">❄️</div>
+    <h2>Air Conditioning</h2>
+
+    <p class="info">
+        AC Status:
+        <strong id="acStatus">OFF</strong>
+    </p>
+
+    <button class="on"
+        onclick="controlAC('on')">
+        Turn ON
+    </button>
+
+    <button class="off"
+        onclick="controlAC('off')">
+        Turn OFF
+    </button>
+
+    <p class="info">
+        Temperature:
+        <strong id="temperature">24</strong> °C
+    </p>
+
+    <input type="range"
+        min="16"
+        max="30"
+        value="24"
+        id="tempRange"
+        oninput="updateTemperature(this.value)">
+
+    <button class="lock"
+        onclick="setTemperature()">
+        Set Temperature
+    </button>
+</div>
+
+<!-- LIGHTING CONTROL -->
+<div class="card">
+    <div class="icon">💡</div>
+    <h2>Lighting Control</h2>
+
+    <div class="bulb">
+        <span>Living Room</span>
+        <button class="off"
+            id="bulb1"
+            onclick="toggleBulb(1)">
+            OFF
+        </button>
+    </div>
+
+    <div class="bulb">
+        <span>Bedroom</span>
+        <button class="off"
+            id="bulb2"
+            onclick="toggleBulb(2)">
+            OFF
+        </button>
+    </div>
+
+    <div class="bulb">
+        <span>Kitchen</span>
+        <button class="off"
+            id="bulb3"
+            onclick="toggleBulb(3)">
+            OFF
+        </button>
+    </div>
+</div>
+
+</div>
+
+
+</div>
+
+<script>
+
+// Set this to your ESP32 IP address
+const ESP32_IP = "192.168.4.1";
+
+// Set true when the ESP32 HTTP firmware is ready
+const DEMO_MODE = true;
+
+// Send commands to ESP32
+async function sendCommand(endpoint, data = {}) {
+
+    if (DEMO_MODE) {
+        console.log("Demo command:", endpoint, data);
+        return true;
+    }
+
+    try {
+        const response = await fetch(
+            `http://${ESP32_IP}/${endpoint}`,
+            {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify(data)
+            }
+        );
+
+        if (!response.ok) {
+            throw new Error("Device command failed");
+        }
+
+        return true;
+
+    } catch (error) {
+        alert("Unable to communicate with ESP32.");
+        console.error(error);
+        return false;
+    }
+}
+
+// DOOR CONTROL
+async function controlDoor(action) {
+
+    const success = await sendCommand("door", {
+        action: action
+    });
+
+    if (!success) return;
+
+    document.getElementById("doorStatus").innerText =
+        action === "unlock" ? "Unlocked" : "Locked";
+}
+
+// AIR CONDITIONING
+async function controlAC(action) {
+
+    const success = await sendCommand("ac", {
+        action: action
+    });
+
+    if (!success) return;
+
+    document.getElementById("acStatus").innerText =
+        action.toUpperCase();
+}
+
+// TEMPERATURE
+function updateTemperature(value) {
+    document.getElementById("temperature")
+        .innerText = value;
+}
+
+async function setTemperature() {
+
+    const temperature =
+        document.getElementById("tempRange").value;
+
+    const success = await sendCommand("temperature", {
+        value: Number(temperature)
+    });
+
+    if (success) {
+        alert("Temperature command sent: " +
+            temperature + "°C");
+    }
+}
+
+// BULB CONTROL
+let bulbs = {
+    1: false,
+    2: false,
+    3: false
+};
+
+async function toggleBulb(number) {
+
+    const newState = !bulbs[number];
+
+    const success = await sendCommand("bulb", {
+        number: number,
+        state: newState ? "on" : "off"
+    });
+
+    if (!success) return;
+
+    bulbs[number] = newState;
+
+    const button =
+        document.getElementById("bulb" + number);
+
+    button.innerText = newState ? "ON" : "OFF";
+
+    button.className =
+        newState ? "on" : "off";
+}
+
+</script>
+
+
+
+
+
+    <!-- TEMPERATURE -->
+    <section class="section" id="temperature">
+        <h2>4. Temperature Monitoring System</h2>
+
+        <p>
+            This section uses a DHT11 or DHT22 temperature sensor
+            to measure the temperature inside the house.
+        </p>
+
+        <div class="project-card">
+            <h3>How It Works</h3>
+
+            <ol>
+                <li>The DHT11 sensor measures room temperature.</li>
+                <li>The ESP32 receives temperature information.</li>
+                <li>When temperature reaches 30°C, the fan turns ON.</li>
+                <li>When temperature falls below 30°C, the fan turns OFF.</li>
+            </ol>
+        </div>
+
+        <h3>Example Arduino Code</h3>
+
+        <div class="code">if (temperature >= 30) {
+    digitalWrite(fan, HIGH);
+}
+else {
+    digitalWrite(fan, LOW);
+}</div>
+
+        <p>
+            <b>Note:</b> The temperature threshold can be
+            adjusted depending on the user's requirements.
+        </p>
+    </section>
+
+    <!-- AUTOMATIC DOOR -->
+    <section class="section" id="door">
+        <h2>5. Automatic Door System</h2>
+
+        <p>
+            The automatic door system uses a PIR motion sensor
+            and a servo motor to open and close the door
+            automatically when a person approaches.
+        </p>
+
+        <div class="project-card">
+            <h3>How It Works</h3>
+
+            <ol>
+                <li>The PIR sensor detects human movement.</li>
+                <li>The sensor sends a signal to the ESP32.</li>
+                <li>The ESP32 commands the servo motor.</li>
+                <li>The servo motor opens the door.</li>
+                <li>After a few seconds, the door closes.</li>
+            </ol>
+        </div>
+
+    
+    </section>
+
+    <!-- AUTOMATIC LIGHTING -->
+    <section class="section" id="lighting">
+        <h2>6. Automatic Lighting System</h2>
+
+        <p>
+            how to use the RTC  for contrilling the lighting based on th time
+An RTC (Real-Time Clock) is an electronic module that keeps track of the actual time (seconds, minutes, hours, days, months, and years). You can use it with an ESP32 or Arduino to automatically switch lights ON and OFF according to a programmed schedule.
+
+For example, in your Smart Home project, you can program the lighting system to:
+
+Turn ON lights at 6:00 PM.
+
+Keep lights ON during the night.
+
+Turn OFF lights at 6:00 AM.
+        </p>
+
+        <div class="project-card">
+            <h3>How It Works</h3>
+
+            <ol>
+        
+                <li>The ESP32 reads the sensor value.</li>
+                <li>During darkness, the light switches ON.</li>
+                <li>During daytime, the light switches OFF.</li>
+            </ol>
+        </div>
+
+
+
+
+    </section>
+
+    <!-- WORKING PRINCIPLE -->
+    <section class="section" id="working">
+        <h2>7. General Working Principle</h2>
+
+        <p>
+            The ESP32 is the main controller of the project.
+            It receives information from different sensors
+            and controls the connected devices according
+            to the programmed instructions.
+        </p>
+
+        <ol>
+            <li>Sensors collect information from the environment.</li>
+            <li>The ESP32 processes the collected information.</li>
+            <li>The ESP32 makes decisions based on the program.</li>
+            <li>The fan, door and lighting respond automatically.</li>
+        </ol>
+
+        <div class="project-card">
+            <h3>Expected Results</h3>
+
+            <ul>
+                <li>Automatic temperature monitoring and cooling.</li>
+                <li>Automatic opening and closing of the door.</li>
+                <li>Automatic lighting based on environmental light.</li>
+                <li>Improved home comfort and energy efficiency.</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- CONCLUSION -->
+    <section class="section">
+        <h2>8. Conclusion</h2>
+
+        <p>
+            The Smart Home Automation System using ESP32
+            provides a modern solution for controlling
+            important household operations.
+        </p>
+
+        <p>
+            By combining temperature monitoring, automatic
+            door control and automatic lighting, the project
+            improves convenience, reduces unnecessary energy
+            consumption and demonstrates the application
+            of Internet of Things (IoT) technology.
+        </p>
+    </section>
+
+</div>
+
+<footer>
+    <h3>SMART HOME AUTOMATION SYSTEM</h3>
+    <p>Designed Using ESP32 and IoT Technology</p>
+    <p>&copy; 2026 Smart Home Project</p>
+</footer>
+
+<h2>Smart Home Block Diagram</h2>
+
+<img src="image.png"
+     alt="Smart Home Automation Block Diagram"
+     width="800">
+</body>
+</html>
